@@ -1,0 +1,28 @@
+M54 Logger v3
+
+NOUVEAU dans cette version :
+- Ecran Diagnostic : lecture des codes defaut (mode 03), codes en attente (mode 07),
+  statut du voyant moteur (01 01), effacement (mode 04) avec confirmation
+- Traduction francaise de ~70 codes P0xxx et codes BMW courants (P1128, P1188, VANOS...)
+- Bouton "Copier les codes" : met la liste dans le presse-papier
+- Compteur de defauts affiche dans la barre d'etat du tableau de bord
+- Adaptations lambda STFT/LTFT + lambda reelle pour le suivi E85, avec alerte si LTFT > +32 %
+- Bouton "Envoyer le log" : partage Android (Gmail, Drive, autre)
+- Interface refaite : cartes de valeurs, bandeau adaptations, mode paysage
+
+CE QUI N'EST PAS INCLUS ET POURQUOI :
+- Pop and bang : ne se commande pas par PID OBD, seulement par flash de la
+  cartographie du MS43. L'ELM327 n'ecrit rien dans le calculateur.
+- Activation d'options de confort (verrouillage auto, feux de jour, bip ceinture) :
+  ces fonctions vivent dans le GM5/ZKE et le LCM, pas dans le MS43, et se
+  modifient par reecriture de la memoire de codage, pas par PID OBD.
+- Codes defaut des modules ABS, airbag, carrosserie, eclairage : un ELM327 ne
+  peut pas adresser ces boitiers sur le K-Bus. Seul le MS43 repond.
+
+COMPILATION :
+Option A - GitHub : depose le CONTENU de ce dossier dans un depot (Add file >
+Upload files), onglet Actions, telecharge l'artefact M54Logger-apk.
+Option B - Android Studio : ouvre le dossier, Build > Build APK(s).
+
+Nm et ch = ESTIMATION (charge x courbe M54B30 stock). Pas une mesure.
+Courbe a recaler dans TorqueModel (Obd.kt) apres passage au banc.

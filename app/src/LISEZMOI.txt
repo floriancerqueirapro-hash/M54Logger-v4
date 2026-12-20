@@ -1,0 +1,18 @@
+M54 Logger v2
+
+Ce qui est nouveau :
+- Adaptations lambda STFT (01 06) / LTFT (01 07) + lambda reelle (01 24) pour le suivi E85
+- Bandeau d'alerte si LTFT > +32 % : la correction du calculateur sature
+- Mode E85 dedie (bouton Mode)
+- Bouton "Envoyer le log" : ouvre le partage Android (Gmail, Drive, autre)
+- Interface refaite : cartes de valeurs, bandeau adaptations, indicateur de log
+
+Compilation :
+Option A - GitHub : depose le contenu de ce dossier dans un depot, onglet Actions, telecharge l'artefact.
+Option B - Android Studio : ouvre le dossier, Build > Build APK(s).
+
+Nm et ch = ESTIMATION (charge x courbe M54B30 stock). Pas une mesure. Courbe a recaler
+dans TorqueModel (Obd.kt) apres passage au banc.
+
+La fonction pop and bang n'est pas incluse : elle ne se pilote pas depuis une app OBD,
+seulement par flash de cartographie du calculateur.
